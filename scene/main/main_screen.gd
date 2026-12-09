@@ -1,26 +1,16 @@
 extends Node2D
 
 
-const PALETTE: Dictionary = {
-	&"BACKGROUND": "#09090B",
-	&"LIGHT_GREY": "#D1D1D1",
-	&"BLUE": "#3E7CB1",
-	&"DARK_BLUE": "#152451",
-	&"GREY": "#AA9DA4",
-	&"DARK_GREY": "#202637",
-	&"YELLOW": "#EAD94C",
-	&"CORAL": "#ED6A5A",
-	&"DEBUG": "#AA7DCE"
-}
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(PALETTE["BACKGROUND"])
+	RenderingServer.set_default_clear_color(
+		Palette.get_color(Palette.DEFAULT_PALETTE, &"background", true))
 	_create_pc()
 
 func _create_pc() -> void:
 	var pc: Sprite2D = preload("res://sprite/pc.tscn").instantiate()
-	pc.modulate = PALETTE["YELLOW"]
+	pc.modulate = Palette.get_color(
+		Palette.DEFAULT_PALETTE, &"actor", true)
 	var new_position: Vector2i = Vector2i(0, 0)
 	pc.position = _get_position_from_coord(new_position)
 	pc.add_to_group(PC_TAG)
