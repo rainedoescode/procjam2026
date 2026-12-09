@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bsbllh7o3oadt"]
+
+[ext_resource type="Texture2D" uid="uid://be68bsikfb51s" path="res://resource/curses_vector_24x36.png" id="1_g0frm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("1_g0frm")
+region = Rect2(48, 396, 24, 36)
+
+[node name="Wall" type="Sprite2D" unique_id=1597567298]
+texture = SubResource("AtlasTexture_bhunq")

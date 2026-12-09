@@ -1,11 +1,17 @@
-extends Node
+class_name SubTag
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+# ground
+const DUNGEON_FLOOR: StringName = &"dungeon_floor"
+# building
+const WALL: StringName = &"wall"
+# trap
+const BOLT: StringName = &"bolt"
 
+# actor
+const PC: StringName = &"pc"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# indicator
+const INDICATOR_TOP: StringName = &"indicator_top"
+const INDICATOR_BOTTOM: StringName = &"indicator_bottom"
+const INDICATOR_LEFT: StringName = &"indicator_left"

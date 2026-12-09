@@ -1,11 +1,20 @@
-extends Node
+class_name CreateSprite
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+static func create(main_tag: StringName, sub_tag: StringName, coord: Vector2i,
+		offset: Vector2i = Vector2i(0, 0)) -> TaggedSprite:
+	var packed_sprite: PackedScene = SpriteScene.get_sprite_scene(sub_tag)
+	var new_sprite: Sprite2D
+	var palette: Dictionary = TransferData.palette
+	
+	if packed_sprite == null:
+		return null
+	new_sprite = packed_sprite.instantiate()
+	
+	new_sprite.add_to_group(main_tag)
+	new_sprite.add_to_group(sub_tag)
+	new_sprite.position = ConvertCoord.get_position_from_coord(coord, offset)
+	new_sprite.modulate = Palette.get_color(palette, main_tag, true)
+	new_sprite.z_index = ZLayer.get_z_layer(main_tag)
+	
+	return TaggedSprite.new(new_sprite, main_tag, sub_tag)

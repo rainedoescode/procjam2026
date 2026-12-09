@@ -12,7 +12,7 @@ func _create_pc() -> void:
 	pc.modulate = Palette.get_color(
 		Palette.DEFAULT_PALETTE, &"actor", true)
 	var new_position: Vector2i = Vector2i(0, 0)
-	pc.position = _get_position_from_coord(new_position)
+	pc.position = ConvertCoord.get_position_from_coord(new_position)
 	pc.add_to_group(PC_TAG)
 	add_child(pc)
 
@@ -40,7 +40,7 @@ const MOVE_INPUTS: Array[StringName] = [
 # function to process moving pc on the grid
 func _move_pc(direction: StringName) -> void:
 	var pc: Sprite2D = get_tree().get_first_node_in_group(PC_TAG)
-	var coord: Vector2i = _get_coord_from_sprite(pc)
+	var coord: Vector2i = ConvertCoord.get_coord_from_sprite(pc)
 	
 	match direction:
 		MOVE_LEFT:
@@ -51,7 +51,7 @@ func _move_pc(direction: StringName) -> void:
 			coord += Vector2i.UP
 		MOVE_DOWN:
 			coord += Vector2i.DOWN
-	pc.position = _get_position_from_coord(coord)
+	pc.position = ConvertCoord.get_position_from_coord(coord)
 
 # process input events
 func _unhandled_input(event: InputEvent) -> void:
@@ -59,17 +59,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed(i):
 			_move_pc(i)
 
-
-func _get_position_from_coord(coord: Vector2i,
-		offset: Vector2i = Vector2i(0, 0)) -> Vector2i:
-	var new_x: int = START_X + X_STEP * coord.x + offset.x
-	var new_y: int = START_Y + Y_STEP * coord.y + offset.y
-	return Vector2i(new_x, new_y)
-
-func _get_coord_from_sprite(sprite: Sprite2D) -> Vector2i:
-	var new_x: int = floor((sprite.position.x - START_X) / X_STEP)
-	var new_y: int = floor((sprite.position.y - START_Y) / Y_STEP)
-	return Vector2i(new_x, new_y)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

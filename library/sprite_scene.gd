@@ -1,11 +1,25 @@
-extends Node
+class_name SpriteScene
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+const SPRITE_SCENES: Dictionary = {
+	# ground
+	SubTag.DUNGEON_FLOOR: preload("res://sprite/dungeon_floor.tscn"),
+	# trap
+	SubTag.BOLT: preload("res://sprite/bolt.tscn"),
+	# building
+	SubTag.WALL: preload("res://sprite/wall.tscn"),
+	# actor
+	SubTag.PC: preload("res://sprite/pc.tscn"),
+	
+	# indicator
+	SubTag.INDICATOR_TOP: preload("res://sprite/indicator_top.tscn"),
+	SubTag.INDICATOR_BOTTOM: preload("res://sprite/indicator_bottom.tscn"),
+	SubTag.INDICATOR_LEFT: preload("res://sprite/indicator_left.tscn")
+}
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+static func get_sprite_scene(sub_tag: StringName) -> PackedScene:
+	if SPRITE_SCENES.has(sub_tag):
+		return SPRITE_SCENES[sub_tag]
+	push_error("Invalid sub tag: %s" % sub_tag)
+	return null
