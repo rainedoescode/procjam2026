@@ -19,18 +19,12 @@ func _ready() -> void:
 	_create_pc()
 
 func _create_pc() -> void:
-	# var pc: Sprite2D = preload("res://sprite/pc.tscn").instantiate()
-	var pc: PackedScene = preload("res://sprite/pc.tscn")
-	var new_pc: Sprite2D
+	var pc: Sprite2D = preload("res://sprite/pc.tscn").instantiate()
+	pc.modulate = PALETTE["YELLOW"]
 	var new_position: Vector2i = Vector2i(0, 0)
-	
-	for i: StringName in PALETTE.keys():
-		new_pc = pc.instantiate()
-		new_pc.position = _get_position_from_coord(new_position)
-		new_pc.modulate = PALETTE[i]
-		add_child(new_pc)
-		# print(_get_coord_from_sprite(new_pc))
-		new_position.x += 1
+	pc.position = _get_position_from_coord(new_position)
+	pc.add_to_group(PC_TAG)
+	add_child(pc)
 
 
 # Grid movement setup
@@ -38,6 +32,43 @@ const START_X: int = 50
 const START_Y: int = 54
 const X_STEP: int = 26
 const Y_STEP: int = 34
+
+const PC_TAG: StringName = &"pc"
+
+const MOVE_LEFT: StringName = &"move_left"
+const MOVE_RIGHT: StringName = &"move_right"
+const MOVE_UP: StringName = &"move_up"
+const MOVE_DOWN: StringName = &"move_down"
+
+const MOVE_INPUTS: Array[StringName] = [
+	MOVE_LEFT,
+	MOVE_RIGHT,
+	MOVE_UP,
+	MOVE_DOWN
+]
+
+# function to process moving pc on the grid
+func _move_pc(direction: StringName) -> void:
+	var pc: Sprite2D = get_tree().get_first_node_in_group(PC_TAG)
+	var coord: Vector2i = _get_coord_from_sprite(pc)
+	
+	match direction:
+		MOVE_LEFT:
+			coord += Vector2i.LEFT
+		MOVE_RIGHT:
+			coord += Vector2i.RIGHT
+		MOVE_UP:
+			coord += Vector2i.UP
+		MOVE_DOWN:
+			coord += Vector2i.DOWN
+	pc.position = _get_position_from_coord(coord)
+
+# process input events
+func _unhandled_input(event: InputEvent) -> void:
+	for i: StringName in MOVE_INPUTS:
+		if event.is_action_pressed(i):
+			_move_pc(i)
+
 
 func _get_position_from_coord(coord: Vector2i,
 		offset: Vector2i = Vector2i(0, 0)) -> Vector2i:
@@ -49,7 +80,7 @@ func _get_coord_from_sprite(sprite: Sprite2D) -> Vector2i:
 	var new_x: int = floor((sprite.position.x - START_X) / X_STEP)
 	var new_y: int = floor((sprite.position.y - START_Y) / Y_STEP)
 	return Vector2i(new_x, new_y)
-	
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
