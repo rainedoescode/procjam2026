@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://binp6kpcpdsrp"]
 
-[node name="DungeonFloor" type="Node2D" unique_id=2025868656]
+[ext_resource type="Texture2D" uid="uid://be68bsikfb51s" path="res://resource/curses_vector_24x36.png" id="1_0nxh5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("1_0nxh5")
+region = Rect2(216, 540, 24, 36)
+
+[node name="DungeonFloor" type="Sprite2D" unique_id=1615188575]
+texture = SubResource("AtlasTexture_bhunq")

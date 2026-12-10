@@ -1,6 +1,30 @@
 [gd_scene format=3 uid="uid://c6tebmw30jwcv"]
 
 [ext_resource type="Script" uid="uid://d0oi0b438j447" path="res://scene/main/main_screen.gd" id="1_5sgtb"]
+[ext_resource type="Script" uid="uid://b3g2n6at5yu0b" path="res://scene/main/pc_action.gd" id="2_4jmqy"]
+[ext_resource type="Script" uid="uid://bk6fbu6mir63" path="res://scene/main/player_input.gd" id="3_0tu33"]
+[ext_resource type="Script" uid="uid://0x01o1gbtm01" path="res://scene/main/sprite_root.gd" id="3_lbo8y"]
+[ext_resource type="Script" uid="uid://ikyyhqxal03c" path="res://scene/main/init_world.gd" id="5_0tu33"]
+[ext_resource type="Script" uid="uid://cdxo5wrmpy1gf" path="res://scene/main/sprite_coord.gd" id="6_5t7ps"]
+[ext_resource type="Script" uid="uid://dcetjja0qjxca" path="res://scene/main/sprite_tag.gd" id="7_sa5tw"]
 
 [node name="MainScreen" type="Node2D" unique_id=1876450819]
 script = ExtResource("1_5sgtb")
+
+[node name="PcAction" type="Node2D" parent="." unique_id=1322435715]
+script = ExtResource("2_4jmqy")
+
+[node name="PlayerInput" type="Node2D" parent="." unique_id=1631360467]
+script = ExtResource("3_0tu33")
+
+[node name="SpriteRoot" type="Node2D" parent="." unique_id=1754919647]
+script = ExtResource("3_lbo8y")
+
+[node name="InitWorld" type="Node2D" parent="." unique_id=1720581642]
+script = ExtResource("5_0tu33")
+
+[node name="SpriteCoord" type="Node2D" parent="." unique_id=350559866]
+script = ExtResource("6_5t7ps")
+
+[node name="SpriteTag" type="Node2D" parent="." unique_id=2086743099]
+script = ExtResource("7_sa5tw")

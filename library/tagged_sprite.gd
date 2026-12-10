@@ -1,11 +1,26 @@
-extends Node
+class_name TaggedSprite
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var sprite: Sprite2D:
+	get:
+		return _sprite
+
+var main_tag: StringName:
+	get:
+		return _main_tag
+
+var sub_tag: StringName:
+	get:
+		return _sub_tag
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+var _sprite: Sprite2D
+var _main_tag: StringName
+var _sub_tag: StringName
+
+
+func _init(sprite_: Sprite2D, main_tag_: StringName,
+		sub_tag_: StringName) -> void:
+	_sprite = sprite_
+	_main_tag = main_tag_
+	_sub_tag = sub_tag_

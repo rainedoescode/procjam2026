@@ -3,63 +3,47 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_connect_signals(NodeReference.SIGNAL_CONNECTIONS)
+	_connect_nodes(NodeReference.NODE_CONNECTIONS)
 	RenderingServer.set_default_clear_color(
-		Palette.get_color(Palette.DEFAULT_PALETTE, &"background", true))
-	_create_pc()
-
-func _create_pc() -> void:
-	var pc: Sprite2D = preload("res://sprite/pc.tscn").instantiate()
-	pc.modulate = Palette.get_color(
-		Palette.DEFAULT_PALETTE, &"actor", true)
-	var new_position: Vector2i = Vector2i(0, 0)
-	pc.position = ConvertCoord.get_position_from_coord(new_position)
-	pc.add_to_group(PC_TAG)
-	add_child(pc)
+		Palette.get_color({}, MainTag.BACKGROUND, true))
+	$InitWorld.create_world()
 
 
-# Grid movement setup
-const START_X: int = 50
-const START_Y: int = 54
-const X_STEP: int = 26
-const Y_STEP: int = 34
-
-const PC_TAG: StringName = &"pc"
-
-const MOVE_LEFT: StringName = &"move_left"
-const MOVE_RIGHT: StringName = &"move_right"
-const MOVE_UP: StringName = &"move_up"
-const MOVE_DOWN: StringName = &"move_down"
-
-const MOVE_INPUTS: Array[StringName] = [
-	MOVE_LEFT,
-	MOVE_RIGHT,
-	MOVE_UP,
-	MOVE_DOWN
-]
-
-# function to process moving pc on the grid
-func _move_pc(direction: StringName) -> void:
-	var pc: Sprite2D = get_tree().get_first_node_in_group(PC_TAG)
-	var coord: Vector2i = ConvertCoord.get_coord_from_sprite(pc)
+func _connect_signals(signal_connections: Dictionary) -> void:
+	var signals_from_one_node : Dictionary
+	var target_nodes: Array
+	var source_signal: Signal
+	var target_function: Callable
 	
-	match direction:
-		MOVE_LEFT:
-			coord += Vector2i.LEFT
-		MOVE_RIGHT:
-			coord += Vector2i.RIGHT
-		MOVE_UP:
-			coord += Vector2i.UP
-		MOVE_DOWN:
-			coord += Vector2i.DOWN
-	pc.position = ConvertCoord.get_position_from_coord(coord)
+	for source_node: String in signal_connections.keys():
+		signals_from_one_node = signal_connections[source_node]
+		
+		for signal_name: String in signals_from_one_node.keys():
+			target_nodes = signals_from_one_node[signal_name]
+			
+			for target_node: String in target_nodes:
+				source_signal = get_node(source_node)[signal_name]
+				target_function = get_node(target_node)["_on_" +
+						Array(source_node.split("/")).pop_back() +
+						"_" + signal_name]
+				
+				if source_signal.connect(target_function) == \
+						ERR_INVALID_PARAMETER:
+					push_error("Signal error: %s -> %s, %s." %
+							[source_node, target_node, signal_name])
 
-# process input events
-func _unhandled_input(event: InputEvent) -> void:
-	for i: StringName in MOVE_INPUTS:
-		if event.is_action_pressed(i):
-			_move_pc(i)
 
-
+func _connect_nodes(node_connections: Dictionary) -> void:
+	var  source_reference: String
+	var target_nodes: Array
+	
+	for source_node: String in node_connections.keys():
+		source_reference = "_ref_" + Array(source_node.split("/")).pop_back()
+		target_nodes = node_connections[source_node]
+		
+		for target_node: String in target_nodes:
+			get_node(target_node)[source_reference] = get_node(source_node)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

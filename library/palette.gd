@@ -3,7 +3,7 @@ class_name Palette
 
 const BACKGROUND_BLACK: String = "#09090B"
 const LIGHT_GREY: String = "#D1D1D1"
-const GREY: String = "#AA9DA4"
+const GREY: String = "#685F64"
 const DARK_GREY: String = "#202637"
 const BLUE: String = "#3E7CB1"
 const DARK_BLUE: String = "#152451"

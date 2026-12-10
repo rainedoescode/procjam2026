@@ -1,11 +1,56 @@
-extends Node
+class_name NodeReference
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+const SPRITE_ROOT: String = "SpriteRoot"
+const PC_ACTION: String = "PcAction"
+const PLAYER_INPUT: String = "PlayerInput"
+const SPRITE_COORD: String = "SpriteCoord"
+#const SPRITE_TAG: String = "SpriteTag"
+#const SCHEDULE: String = "Schedule"
+#const ACTOR_ACTION: String = "ActorAction"
+#const RANDOM_NUMBER: String = "RandomNumber"
+#const GAME_PROGRESS: String = "GameProgress"
+#const INIT_WORLD: String = "InitWorld"
+
+#const SIDEBAR: String = "Sidebar"
+
+#const HELP_SCREEN: String = "HelpScreen"
+#const DEBUG_SCREEN: String = "DebugScreen"
+
+const SPRITE_FACTORY: String = "/root/SpriteFactory"
+const SPRITE_STATE: String = "/root/SpriteState"
+#const SCHEDULE_HELPER: String = "/root/ScheduleHelper"
+
+const SIGNAL_SPRITE_CREATED: String = "sprite_created"
+#const SIGNAL_SPRITE_REMOVED: String = "sprite_removed"
+
+const SIGNAL_ACTION_PRESSED: String = "action_pressed"
+
+#const SIGNAL_TURN_STARTED: String = "turn_started"
+
+#const SIGNAL_GAME_OVER: String = "game_over"
+
+#const SIGNAL_UI_FORCE_UPDATED: String = "ui_force_updated"
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# structure - {source_node: {signal_name: [target_node_1, ...]}, ...}
+const SIGNAL_CONNECTIONS: Dictionary = {
+	SPRITE_FACTORY: {
+		SIGNAL_SPRITE_CREATED: [
+			SPRITE_ROOT, PC_ACTION, SPRITE_COORD
+		]
+	},
+	PLAYER_INPUT: {
+		SIGNAL_ACTION_PRESSED: [
+			PC_ACTION
+		],
+	}
+}
+
+
+# structure - {source_node: [target_node_1, ...], ...}
+const NODE_CONNECTIONS: Dictionary = {
+	SPRITE_COORD: [
+		SPRITE_STATE
+	]
+}
